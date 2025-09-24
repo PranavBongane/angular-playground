@@ -1,0 +1,65 @@
+<div class="row">
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Style Binding</h4>
+            </div>
+            <div class="card-body text-center">
+                <p [style.color]="isDisabled ? 'tomato' : 'lightgreen'">
+                    Button is: {{ isDisabled ? 'Disabled' : 'Enabled' }}
+                </p>
+                <button class="navbtn" [disabled]="isDisabled">Click Me</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Class Binding</h4>
+            </div>
+            <div class="card-body text-center">
+                <button class="navbtn" [class.active-btn]="framework === 'Angular'">
+                    {{ framework }}
+                </button>
+                <p class="mt-2">Active class applied if framework = Angular</p>
+
+
+                <select class="glass-select" id="framework" (change)="changeFrameWork($event)">
+                    <option value="" selected disabled>Select Fram-Work</option>
+                    <option value="ASP.Net">ASP.NET</option>
+                    <option value="Angular">Angular</option>
+                    <option value="React">React</option>
+                    <option value="Laravel">Laravel</option>
+                    <option value="Flask">Flask</option>
+                </select>
+
+
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>ngStyle & ngClass</h4>
+            </div>
+            <div class="card-body text-center">
+                <p [ngStyle]="{ 'font-size': fontSize + 'px', 'color': fontColor }">
+                    Dynamic styled text
+                </p>
+                <button class="navbtn" [ngClass]="{ 'active-btn': framework === 'React', 'disabled-btn': isDisabled }">
+                    {{ framework }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Blinking Text</h4>
+            </div>
+            <div class="card-body text-center">
+                <h4 [class.blink]="isBlinking">🚀 Blinking Angular Text 🚀</h4>
+            </div>
+        </div>
+    </div>
+</div>

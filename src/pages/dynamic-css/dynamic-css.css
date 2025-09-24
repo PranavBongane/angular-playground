@@ -1,0 +1,28 @@
+.blink {
+    animation: blinkAnim 1s infinite;
+}
+
+@keyframes blinkAnim {
+
+    0%,
+    50%,
+    100% {
+        opacity: 1;
+    }
+
+    25%,
+    75% {
+        opacity: 0;
+    }
+}
+
+.active-btn {
+    background: rgba(0, 255, 150, 0.2);
+    border: 1px solid rgba(0, 255, 150, 0.6);
+    color: #bfffd4;
+}
+
+.disabled-btn {
+    opacity: 0.5;
+    border-color: rgba(255, 255, 255, 0.15);
+}

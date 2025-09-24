@@ -1,0 +1,67 @@
+<div class="row">
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>*ngIf Example</h4>
+            </div>
+            <div class="card-body text-center">
+                <p *ngIf="isLoggedIn; else guestBlock">
+                    ✅ Welcome back, {{ name }}!
+                </p>
+                <ng-template #guestBlock>
+                    ❌ Please log in to continue.
+                </ng-template>
+
+                <hr>
+                <button class="navbtn" (click)="isLoggedIn = !isLoggedIn">
+                    Toggle Login
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>*ngFor Example</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li *ngFor="let fw of frameworks; let i = index">
+                        {{ i + 1 }}. {{ fw }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>switch Example</h4>
+            </div>
+            <div class="card-body text-center">
+                @switch (framework) {
+                @case ('Angular') {
+                <p>🔥 Angular Selected</p>
+                }
+                @case ('React') {
+                <p>⚛️ React Selected</p>
+                }
+                @case ('Vue') {
+                <p>🟢 Vue Selected</p>
+                }
+                @case ('Laravel') {
+                <p>🌐 Laravel Selected</p> }
+                @default {
+                <p>❓ Please select a framework</p>
+                }
+                }
+
+                <hr>
+                <select class="glass-select" [(ngModel)]="framework">
+                    <option value="">Select Framework</option>
+                    <option *ngFor="let fw of frameworks" [value]="fw">{{ fw }}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+<div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Interpolation</h4>
+            </div>
+            <div class="card-body">
+                <strong>Name:</strong> {{name}}
+                <br />
+                <strong>Age:</strong> {{age}}
+                <br />
+                <strong>Frame work:</strong> {{framework}}
+                <br />
+                <strong>City:</strong> {{city}}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Forms Module</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <strong class="col-lg-4">Name:</strong>
+                    <input class="col-lg-8" type="text" [(ngModel)]="name">
+                    <br />
+                    <strong class="col-lg-4">Age:</strong>
+                    <input class="col-lg-8" type="text" [(ngModel)]="age">
+                    <br />
+                    <strong class="col-lg-4">Frame work:</strong>
+                    <input class="col-lg-8" type="text" [(ngModel)]="framework">
+                    <br />
+                    <strong class="col-lg-4">City:</strong>
+                    <input class="col-lg-8" type="text" [(ngModel)]="city">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Events</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6">
+                        <button class="navbtn" (click)="changeName('Pranav')">Pranav</button>
+                    </div>
+                    <div class="col-6">
+                        <button class="navbtn" (click)="changeName('Bongane')">Bongane</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-12">
+                        <select class="glass-select" id="framework" (change)="changeFrameWork($event)">
+                            <option value="" disabled>Select Fram-Work</option>
+                            <option value="ASP.Net">ASP.NET</option>
+                            <option value="Angular">Angular</option>
+                            <option value="React">React</option>
+                            <option value="Laravel">Laravel</option>
+                            <option value="Flask">Flask</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Property Binding</h4>
+            </div>
+            <div class="card-body text-center">
+                <img [src]="imgUrl" [alt]="name" class="img-fluid rounded mb-2">
+                <br />
+                {{isDisabled}}
+                <button class="navbtn" [disabled]="isDisabled">Click Me</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Two-Way Binding Counter</h4>
+            </div>
+            <div class="card-body text-center">
+                <h3>{{counter}}</h3>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <button class="navbtn" (click)="counter = counter + 1">+</button>
+                    <button class="navbtn" (click)="counter = counter - 1">-</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-4">
+        <div class="glass-card card w-100">
+            <div class="card-header">
+                <h4>Style & Class Binding</h4>
+            </div>
+            <div class="card-body text-center">
+                <p [style.color]="age > 18 ? 'lightgreen' : 'tomato'">
+                    Age Check: {{ age }}
+                </p>
+                <button class="navbtn" [class.active-btn]="framework === 'Angular'">
+                    {{ framework }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
